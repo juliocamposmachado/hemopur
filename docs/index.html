@@ -1,64 +1,239 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>HEMOPUR — Homeostasis First | Proposta de pesquisa</title>
-<meta name="description" content="HEMOPUR: proposta conceitual de pesquisa em hemoadsorção seletiva extracorpórea. Conceito, não tratamento. Sem eficácia comprovada.">
+<html lang="pt-BR"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HEMOPUR — Homeostasis First | Experiência Científica Interativa v3.0.0</title>
+<meta name="description" content="HEMOPUR: proposta conceitual de pesquisa em hemoadsorção seletiva extracorpórea, de Julio Cesar Campos Machado. Conceito, não tratamento. Sem eficácia comprovada, sem registro ANVISA.">
 <style>
-body{font-family:system-ui,Arial,sans-serif;margin:0;background:#0b1220;color:#e8eef7;line-height:1.6}
-main{max-width:860px;margin:0 auto;padding:32px 20px 64px}
-h1{font-size:2.6rem;margin:.2em 0} h2{color:#7dd3fc;margin-top:2em}
-.aviso{background:#451a1a;border:1px solid #f87171;border-radius:12px;padding:16px 20px}
-.card{background:#111c30;border:1px solid #24365a;border-radius:12px;padding:16px 20px;margin:12px 0}
-a{color:#7dd3fc} .tag{color:#fbbf24;font-weight:700;letter-spacing:.08em}
-footer{color:#94a3b8;font-size:.9rem;margin-top:3em}
-</style>
-</head>
-<body>
+:root{--bg:#070d1a;--bg2:#0b1426;--card:#101c33;--line:#22365c;--txt:#e9eff9;--mut:#9db1cf;--cy:#38e1ff;--red:#ff4d5e;--amb:#fbbf24;--grn:#34d399}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:radial-gradient(1200px 700px at 80% -10%,#3b0f1e 0,transparent 55%),radial-gradient(1000px 600px at 0 0,#0a2a44 0,transparent 55%),var(--bg);color:var(--txt);line-height:1.65}
+a{color:var(--cy)}
+header{position:fixed;inset:0 0 auto 0;z-index:50;background:rgba(7,13,26,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.hbar{max-width:1280px;margin:auto;display:flex;align-items:center;gap:16px;padding:10px 18px}
+.logo{font-weight:900;letter-spacing:.14em;font-size:1.15rem}.logo b{color:var(--red)}
+.tag{color:var(--amb);font-size:.72rem;font-weight:800;letter-spacing:.22em}
+.hbar nav{margin-left:auto;display:flex;gap:14px;font-size:.85rem;flex-wrap:wrap}
+.hbar nav a{color:var(--mut);text-decoration:none}.hbar nav a:hover{color:var(--cy)}
+.layout{max-width:1280px;margin:auto;display:grid;grid-template-columns:250px 1fr;gap:28px;padding:86px 18px 70px}
+aside{position:sticky;top:86px;align-self:start;max-height:calc(100vh - 110px);overflow:auto;padding-right:6px}
+aside h3{font-size:.72rem;letter-spacing:.2em;color:var(--mut);margin:0 0 10px}
+aside a{display:block;padding:7px 10px;border-radius:8px;color:var(--mut);text-decoration:none;font-size:.86rem}
+aside a:hover,aside a.on{background:var(--card);color:var(--txt)}
+aside a span{color:var(--red);font-weight:800;margin-right:8px;font-size:.75rem}
+main{min-width:0}
+.hero{position:relative;border:1px solid var(--line);border-radius:20px;overflow:hidden;background:#0a1122;min-height:520px}
+#blood{position:absolute;inset:0;width:100%;height:100%}
+.hero-in{position:relative;padding:64px 44px 44px;background:linear-gradient(90deg,rgba(7,13,26,.92) 30%,rgba(7,13,26,.25))}
+h1{font-size:clamp(3rem,8vw,5.6rem);margin:.05em 0;line-height:.95}h1 b{color:var(--red)}
+.lead{max-width:620px;font-size:1.12rem;color:#dbe7f8}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+.btn{display:inline-block;padding:12px 20px;border-radius:999px;border:1px solid var(--cy);color:#04121c;background:var(--cy);font-weight:800;text-decoration:none}
+.btn.ghost{background:transparent;color:var(--cy)}
+.stats{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+.stat{background:rgba(16,28,51,.85);border:1px solid var(--line);border-radius:14px;padding:12px 16px;min-width:140px}
+.stat b{font-size:1.5rem;display:block;color:var(--cy)}.stat small{color:var(--mut)}
+section{margin-top:64px;scroll-margin-top:90px}
+.kicker{color:var(--red);font-weight:900;letter-spacing:.2em;font-size:.75rem}
+h2{font-size:clamp(1.7rem,4vw,2.5rem);margin:.15em 0 .4em}
+.sub{color:var(--mut);max-width:760px}
+.aviso{background:#3d1220;border:1px solid var(--red);border-radius:16px;padding:18px 22px;margin:26px 0}
+.aviso b{color:#ffb3ba}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:22px}
+.card{background:linear-gradient(180deg,var(--card),var(--bg2));border:1px solid var(--line);border-radius:16px;padding:20px}
+.card h3{margin:.1em 0 .4em}.card p{color:var(--mut);margin:.3em 0}
+.card .n{color:var(--red);font-weight:900;font-size:.8rem;letter-spacing:.15em}
+.pill{display:inline-block;padding:3px 10px;border-radius:999px;font-size:.72rem;font-weight:800;letter-spacing:.08em;border:1px solid}
+.p-hip{color:var(--amb);border-color:var(--amb)}.p-est{color:var(--grn);border-color:var(--grn)}
+.p-sim{color:var(--cy);border-color:var(--cy)}.p-pen{color:#f9a8d4;border-color:#f9a8d4}
+table{width:100%;border-collapse:collapse;margin-top:18px;font-size:.94rem}
+th,td{border:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top}
+th{background:var(--card);color:var(--cy)}td{color:#d5e2f4}
+.wordmap{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.wm{border:1px solid var(--line);background:var(--card);color:var(--txt);border-radius:999px;padding:9px 16px;cursor:pointer;font-size:.92rem}
+.wm:hover,.wm.on{border-color:var(--cy);color:var(--cy)}
+#wmOut{margin-top:16px}
+.sim{background:var(--bg2);border:1px dashed var(--cy);border-radius:18px;padding:22px;margin-top:22px}
+.sim label{display:block;color:var(--mut);font-size:.88rem;margin:14px 0 4px}
+.sim input[type=range]{width:100%;accent-color:var(--red)}
+.sim canvas{width:100%;height:240px;background:#081020;border:1px solid var(--line);border-radius:12px;margin-top:16px}
+.circuit{display:flex;flex-wrap:wrap;align-items:stretch;margin-top:22px}
+.node{flex:1 1 120px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 12px;text-align:center}
+.node b{display:block;color:var(--cy)}.node small{color:var(--mut)}
+.arrow{align-self:center;padding:0 6px;color:var(--red);font-weight:900;font-size:1.2rem}
+.ladder{margin-top:22px;display:grid;gap:12px}
+.fase{display:grid;grid-template-columns:64px 1fr;gap:16px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.fase .fn{font-size:1.9rem;font-weight:900;color:var(--red)}
+.fase p{color:var(--mut);margin:.3em 0}.gate{color:var(--amb);font-weight:700}
+blockquote{border-left:4px solid var(--red);margin:24px 0;padding:6px 20px;font-size:1.25rem;color:#f3d9dc}
+footer{border-top:1px solid var(--line);margin-top:80px;padding:30px 0 10px;color:var(--mut);font-size:.9rem}
+@media(max-width:900px){.layout{grid-template-columns:1fr}aside{display:none}.hero-in{padding:44px 22px 30px}}
+</style></head><body>
+<header><div class="hbar">
+<div><div class="logo">HEMO<b>PUR</b></div><div class="tag">HOMEOSTASIS FIRST</div></div>
+<nav><a href="#modulos">Módulos</a><a href="#lab">Laboratório</a><a href="#validacao">Validação</a><a href="#dossie">Dossiê v3</a><a href="https://github.com/juliocamposmachado/hemopur">GitHub</a></nav>
+</div></header>
+<div class="layout">
+<aside><h3>16 MÓDULOS</h3><div id="sideNav"></div></aside>
 <main>
-<p class="tag">HOMEOSTASIS FIRST</p>
-<h1>HEMOPUR</h1>
-<p>Proposta conceitual de pesquisa, de <strong>Julio Cesar Campos Machado</strong>:
-investigar se um material adsorvente seletivo, contido em circuito extracorpóreo
-fechado, consegue reconhecer e reter uma molécula-alvo do sangue
-(modelo inicial: 4-HNE) <strong>sem remover o que é essencial</strong>.</p>
-
-<div class="aviso">
-<strong>⚠️ Conceito ≠ prova.</strong> O HEMOPUR não é dispositivo médico, não é
-tratamento, não tem eficácia comprovada, não foi testado em animais ou humanos e
-não possui registro na ANVISA. Não deve ser usado em pessoas. Nenhum resultado
-experimental próprio é apresentado, porque nenhum foi produzido até esta versão.
+<div class="hero" id="home"><canvas id="blood"></canvas><div class="hero-in">
+<p class="tag">EXPERIÊNCIA CIENTÍFICA INTERATIVA · DOSSIÊ v3.0.0</p>
+<h1>HEMO<b>PUR</b></h1>
+<p class="lead">Investigar se um material adsorvente <strong>seletivo</strong>, contido em circuito extracorpóreo fechado, reconhece e retém uma molécula-alvo do sangue — modelo inicial: <strong>4-HNE</strong> — <strong>sem remover o que é essencial</strong>.</p>
+<p class="lead" style="font-size:.95rem;color:var(--mut)">Proposta de pesquisa de <strong>Julio Cesar Campos Machado</strong>. Versão melhorada do site original, mesma pesquisa, dossiê científico v3.0.0.</p>
+<div class="btns"><a class="btn" href="#modulos">Explorar os 16 módulos</a><a class="btn ghost" href="#lab">Simulação conceitual</a></div>
+<div class="stats">
+<div class="stat"><b>16</b><small>módulos navegáveis</small></div>
+<div class="stat"><b>1</b><small>alvo-modelo: 4-HNE</small></div>
+<div class="stat"><b>7</b><small>fases de validação</small></div>
+<div class="stat"><b>0</b><small>resultados experimentais próprios</small></div>
+</div></div></div>
+<div class="aviso"><b>⚠️ Conceito ≠ prova.</b> O HEMOPUR não é dispositivo médico, não é tratamento, não tem eficácia comprovada, não foi testado em animais ou humanos e não possui registro na ANVISA. Não deve ser usado em pessoas. Todas as visualizações e simulações desta página são <strong>conceituais/ilustrativas</strong> — nenhum dado experimental próprio é apresentado, porque nenhum foi produzido até esta versão.</div>
+<blockquote>Preservar o que é essencial. Compreender antes de intervir. Reconhecer antes de capturar. Investigar antes de afirmar. Validar antes de considerar qualquer aplicação.</blockquote>
+<section id="modulos"><p class="kicker">MAPA DA EXPERIÊNCIA</p><h2>Os 16 módulos</h2>
+<p class="sub">A mesma arquitetura do site original, com classificação de evidência: <span class="pill p-est">ESTABELECIDO</span> <span class="pill p-hip">HIPÓTESE</span> <span class="pill p-sim">SIMULAÇÃO</span> <span class="pill p-pen">VALIDAÇÃO PENDENTE</span></p>
+<div class="grid" id="modGrid"></div></section>
+<section id="micro"><p class="kicker">02 · MICROSCOPIC WORLD</p><h2>O sangue é um tecido vivo</h2>
+<p class="sub">Não é um líquido “sujo” para filtrar. Hemácias, leucócitos, plaquetas, albumina, imunoglobulinas e fatores de coagulação precisam sair do circuito tão íntegros quanto entraram.</p>
+<div class="grid">
+<div class="card"><h3>Hemácias</h3><p>Transporte de oxigênio. Risco a medir: hemólise.</p><span class="pill p-est">FISIOLOGIA ESTABELECIDA</span></div>
+<div class="card"><h3>Plaquetas</h3><p>Hemostasia. Risco: adesão ao adsorvente, queda e ativação.</p><span class="pill p-est">FISIOLOGIA ESTABELECIDA</span></div>
+<div class="card"><h3>Albumina e imunoglobulinas</h3><p>Transporte e defesa. Risco central: remoção indevida.</p><span class="pill p-pen">MEDIR NA FASE 2</span></div>
+<div class="card"><h3>Complemento e coagulação</h3><p>Marcadores: C3a/C5a/SC5b-9, TAT, D-dímero.</p><span class="pill p-pen">MEDIR NA FASE 3</span></div>
+</div></section>
+<section id="wordmap"><p class="kicker">03 · SCIENTIFIC WORDMAP</p><h2>Mapa conceitual interativo</h2>
+<p class="sub">Clique num conceito para ver o que ele significa neste projeto — e o que ele <em>não</em> significa.</p>
+<div class="wordmap" id="wmBtns"></div>
+<div class="card" id="wmOut"><h3>Selecione um conceito</h3><p>Cada termo carrega sua classificação de evidência.</p></div></section>
+<section id="molecular"><p class="kicker">04 · MOLECULAR EXPLORER</p><h2>Explorador molecular</h2>
+<div class="grid">
+<div class="card"><div class="n">ALVO-MODELO</div><h3>4-HNE · C₉H₁₆O₂</h3><p>Produto reativo da peroxidação lipídica. Identidade definida e métodos analíticos conhecidos — modelo de seletividade.</p><span class="pill p-est">QUÍMICA ESTABELECIDA</span></div>
+<div class="card"><div class="n">PONTO FRACO DECLARADO</div><h3>Fração livre pequena</h3><p>Grande parte está ligada a proteínas. O adsorvente só acessa a fração livre. Quantificar é a Fase 0.</p><span class="pill p-hip">HIPÓTESE A MEDIR</span></div>
+<div class="card"><div class="n">SINAL FISIOLÓGICO</div><h3>Zerar seria errado</h3><p>Em baixa dose, 4-HNE sinaliza defesa adaptativa. Objetivo nunca é eliminar.</p><span class="pill p-est">FISIOLOGIA ESTABELECIDA</span></div>
+<div class="card"><div class="n">MEDIÇÃO</div><h3>LC-MS/MS</h3><p>Referência para 4-HNE livre. ELISA de adutos mede outra coisa.</p><span class="pill p-est">MÉTODO ESTABELECIDO</span></div>
+</div></section>
+<section id="target"><p class="kicker">05 · HEMO-TARGET 001</p><h2>Primeiro alvo experimental</h2>
+<p class="sub">Pergunta de pesquisa, estreita e falsificável:</p>
+<blockquote>É possível reter seletivamente 4-HNE livre em plasma/sangue <em>in vitro</em>, com hemocompatibilidade demonstrada e sem remoção relevante de albumina, proteínas de defesa, plaquetas ou medicamentos?</blockquote>
+<p class="sub">Se a resposta for não, o projeto para. Resultado negativo confiável também é ciência.</p></section>
+<section id="sorb"><p class="kicker">06 · HEMO-SORB-4HNE</p><h2>O material hipotético</h2>
+<p class="sub">Fórmula conceitual: <strong>MIP(4-HNE) @ matriz polimérica + superfície hemocompatível + contenção</strong>. Imobilizado em cartucho — nunca substância para injeção.</p>
+<div class="grid">
+<div class="card"><h3>1 · Reconhecimento</h3><p>Cavidades de impressão molecular com afinidade pelo 4-HNE.</p><span class="pill p-hip">HIPÓTESE</span></div>
+<div class="card"><h3>2 · Seletividade</h3><p>Distinguir de MDA, acroleína, 4-HHE, hexanal e proteínas. Controle: NIP.</p><span class="pill p-pen">VALIDAÇÃO PENDENTE</span></div>
+<div class="card"><h3>3 · Hemocompatibilidade</h3><p>Não destruir células nem ativar coagulação/complemento (ISO 10993-4).</p><span class="pill p-pen">VALIDAÇÃO PENDENTE</span></div>
+<div class="card"><h3>4 · Contenção e destino</h3><p>Filtro de saída, partículas/lixiviáveis e análise do retido.</p><span class="pill p-hip">DESENHO CONCEITUAL</span></div>
+</div></section>
+<section id="lab"><p class="kicker">07 · EXTRACORPOREAL LAB</p><h2>Laboratório extracorpóreo de bancada</h2>
+<p class="sub">Circuito fechado de pesquisa — reservatório de bancada, não paciente. Controles: NIP, resina comercial, sem cartucho.</p>
+<div class="circuit">
+<div class="node"><b>Reservatório</b><small>plasma/sangue de bancada</small></div><div class="arrow">→</div>
+<div class="node"><b>Bomba</b><small>fluxo controlado</small></div><div class="arrow">→</div>
+<div class="node"><b>Sensores</b><small>pressão · bolhas</small></div><div class="arrow">→</div>
+<div class="node"><b>Cartucho</b><small>HEMO-SORB-4HNE contido</small></div><div class="arrow">→</div>
+<div class="node"><b>Pinça de segurança</b><small>fecha em anomalia</small></div><div class="arrow">→</div>
+<div class="node"><b>Análise</b><small>entrada × saída</small></div></div>
+<div class="sim"><strong>🧪 SIMULAÇÃO CONCEITUAL</strong> <span class="pill p-sim">DADOS ILUSTRATIVOS — NÃO É DESEMPENHO REAL</span>
+<p style="color:var(--mut)">Modelo didático de captura de primeira ordem: seletividade × remoção indevida. Nenhum número aqui foi medido.</p>
+<label>Fluxo do circuito (mL/min): <b id="vFlow">100</b></label><input type="range" id="rFlow" min="20" max="300" value="100">
+<label>Seletividade hipotética do material (%): <b id="vSel">70</b></label><input type="range" id="rSel" min="0" max="100" value="70">
+<label>Tempo de circulação (min): <b id="vTime">60</b></label><input type="range" id="rTime" min="5" max="240" value="60">
+<canvas id="simCanvas" width="900" height="240"></canvas>
+<p style="color:var(--mut);font-size:.88rem"><span style="color:var(--cy)">—</span> alvo-modelo restante (ilustrativo) &nbsp; <span style="color:var(--red)">—</span> remoção indevida ilustrativa. Menor seletividade = maior dano colateral: por isso seletividade é o critério de parada.</p></div></section>
+<section id="prevent"><p class="kicker">08 · PREVENT</p><h2>Monitorar antes de intervir</h2>
+<p class="sub">Organização longitudinal de parâmetros laboratoriais existentes — hematológicos, metabólicos, renais, hepáticos, inflamatórios e oxidativos.</p>
+<div class="grid">
+<div class="card"><h3>HEMO-MONITOR</h3><p>Séries temporais de exames, com contexto.</p></div>
+<div class="card"><h3>REFERENCE</h3><p>Faixas de referência e variabilidade biológica.</p></div>
+<div class="card"><h3>ANALYTICS / RISK / REPORT</h3><p>Tendências para discussão com profissional de saúde.</p></div>
+<div class="card"><h3>Limites</h3><p><strong>Não diagnostica, não prescreve, não substitui médico.</strong> LGPD e consentimento obrigatórios.</p></div>
+</div></section>
+<section id="hhc"><p class="kicker">09 · HOMEOSTATIC CONTROL</p><h2>HHC — equilíbrio em dimensões</h2>
+<p class="sub">Modelo conceitual multidimensional. <strong>Não é índice clínico validado</strong>, sem número único para decisão médica.</p>
+<div class="grid" id="hhcGrid"></div></section>
+<section id="therapy"><p class="kicker">10 · HEMOPUR THERAPY (INVESTIGAÇÃO)</p><h2>Captura seletiva: a hipótese</h2>
+<div class="grid">
+<div class="card"><div class="n">HEMO-TARGET</div><h3>Identificar</h3><p>Alvo definido e fração acessível quantificada.</p></div>
+<div class="card"><div class="n">HEMO-SELECT / CAPTURE</div><h3>Reconhecer e reter</h3><p>Material seletivo em circuito fechado.</p></div>
+<div class="card"><div class="n">HEMO-RELEASE / DEGRADE</div><h3>Conter e destinar</h3><p>Destino e degradação do capturado estudados.</p></div>
+<div class="card"><div class="n">HEMO-SAFE</div><h3>Medir o dano</h3><p>Remoção indevida é desfecho tão importante quanto a captura.</p></div>
 </div>
-
-<h2>Princípio</h2>
-<p>Preservar o que é essencial. Compreender antes de intervir. Reconhecer antes
-de capturar. Investigar antes de afirmar. Validar antes de considerar qualquer
-aplicação.</p>
-
-<h2>Módulos</h2>
-<div class="card"><strong>CORE</strong> — base de conhecimento e rastreabilidade de evidências.</div>
-<div class="card"><strong>PREVENT</strong> — organização de parâmetros laboratoriais no tempo. Não diagnostica.</div>
-<div class="card"><strong>THERAPY (investigação)</strong> — captura molecular seletiva extracorpórea: hipótese a testar.</div>
-<div class="card"><strong>HHC</strong> — modelo conceitual de equilíbrio biológico. Não é índice clínico.</div>
-<div class="card"><strong>HEMO-VALIDATION</strong> — escada de validação com critérios de parada, da bancada ao clínico só com aprovação ética e regulatória.</div>
-
-<h2>Pergunta de pesquisa</h2>
-<p>É possível reter seletivamente 4-HNE livre em plasma/sangue <em>in vitro</em>,
-com hemocompatibilidade demonstrada e sem remoção relevante de albumina,
-proteínas de defesa, plaquetas ou medicamentos? Se a resposta for não, o
-projeto para — resultado negativo também é ciência.</p>
-
-<h2>Documentos</h2>
-<p>Dossiê científico completo, revisão de literatura, protocolo de validação,
-riscos, regulação ANVISA e roadmap estão no repositório:
-<a href="https://github.com/juliocamposmachado/hemopur">github.com/juliocamposmachado/hemopur</a></p>
-<p>Site conceitual original:
-<a href="https://hemopur-juliocamposmachado.bolt.host/">hemopur-juliocamposmachado.bolt.host</a>
-(visualizações ilustrativas).</p>
-
-<footer>HEMOPUR dossiê v3.0.0 — 31/12/2026. Documentação CC BY 4.0.
-Nenhuma parte deste material autoriza uso clínico.</footer>
-</main>
-</body>
-</html>
+<p class="sub" style="margin-top:18px">Lição da literatura: hemoadsorção real já existe — e reduzir biomarcador nem sempre virou benefício clínico. Captura ≠ cura.</p></section>
+<section id="validacao"><p class="kicker">11 · SCIENTIFIC VALIDATION</p><h2>Escada de validação com portões</h2>
+<p class="sub">Cada fase só começa se a anterior passar. Não passar = parar ou redesenhar.</p>
+<div class="ladder" id="ladder"></div></section>
+<section id="riscos"><p class="kicker">12 · RISK MANAGEMENT</p><h2>Riscos declarados</h2>
+<table><tr><th>Risco</th><th>Mecanismo</th><th>Mitigação</th></tr>
+<tr><td>Remoção de componentes úteis</td><td>Adsorção inespecífica</td><td>Medir desde a Fase 2; seletividade = critério de parada</td></tr>
+<tr><td>Hemólise</td><td>Cisalhamento e superfície</td><td>Hemoglobina livre como desfecho</td></tr>
+<tr><td>Trombose / coagulação</td><td>Contato sangue–material</td><td>TAT/D-dímero; superfície hemocompatível</td></tr>
+<tr><td>Complemento / reação imune</td><td>Superfície estranha</td><td>C3a/C5a/SC5b-9, citocinas</td></tr>
+<tr><td>Partículas e lixiviáveis</td><td>Degradação, template residual</td><td>Imobilização, filtro, extratos ISO 10993</td></tr>
+<tr><td>Falsa sensação de tratamento</td><td>Marketing de “purificação”</td><td>Proibição de alegação clínica</td></tr>
+<tr><td>Remover sinal fisiológico</td><td>4-HNE em baixa dose sinaliza defesa</td><td>Objetivo nunca é zerar</td></tr></table></section>
+<section id="roadmap"><p class="kicker">13 · SCIENTIFIC ROADMAP</p><h2>Caminho sem atalho</h2>
+<p class="sub">Sem prazos prometidos. Próximo passo real: <strong>Fase 0</strong> e avaliação científica independente. Pedido correto: avaliação de viabilidade, não financiamento. Nenhum contato feito até esta versão.</p>
+<div class="grid">
+<div class="card"><h3>Laboratórios sugeridos</h3><p>BiomatLab/CBPF · IMA-LaBioS/UFRJ · BIOMAT e BIOPOL/UNICAMP · NOVONANO e LabPMaT/UFPel · IQ/USP · INMETRO. Depois: Fiocruz, Butantan. <em>Sem endosso.</em></p></div>
+<div class="card"><h3>Regulação</h3><p>Uso em pessoas = dispositivo médico ANVISA (RDC 751/2022), provável classe III/IV. Hoje: só bancada qualificada.</p></div>
+<div class="card"><h3>Sucesso honesto</h3><p>Resposta confiável, positiva ou negativa, à pergunta de seletividade em plasma.</p></div>
+</div></section>
+<section id="dossie"><p class="kicker">14 · SCIENTIFIC DOSSIER</p><h2>Dossiê v3.0.0 completo</h2>
+<p class="sub">Documentos no repositório público, com referências e classificação de evidência:</p>
+<div class="grid" id="docGrid"></div></section>
+<section id="about"><p class="kicker">15 · ABOUT HEMOPUR</p><h2>Sobre o projeto</h2>
+<p class="sub">A ideia nasceu como “aparelho tipo hemodiálise para limpar todo o sangue de qualquer patologia”, de <strong>Julio Cesar Campos Machado</strong>. A v3.0.0 corrigiu: sangue é tecido vivo, nenhum filtro trata “qualquer doença”, termo correto é <strong>hemoadsorção extracorpórea seletiva</strong>. Site original: <a href="https://hemopur-juliocamposmachado.bolt.host/">hemopur-juliocamposmachado.bolt.host</a> (v2.0.0, 20/11/2026).</p>
+<table><tr><th>Formulação original</th><th>Correção v3.0.0</th></tr>
+<tr><td>“Limpar todo o sangue”</td><td>Só captura seletiva de alvo definido</td></tr>
+<tr><td>“Qualquer patologia”</td><td>Cada alvo exige validação própria</td></tr>
+<tr><td>“Purificador/depurador”</td><td>Hemoadsorção extracorpórea seletiva</td></tr>
+<tr><td>Aparelho pronto</td><td>Hipótese + arquitetura + protocolo</td></tr>
+<tr><td>Remover biomarcador = curar</td><td>Desfecho clínico é outra prova</td></tr></table></section>
+<section id="catalogo"><p class="kicker">16 · TARGET CATALOG</p><h2>Catálogo de alvos candidatos</h2>
+<p class="sub"><strong>Nem todos são alvos confirmados.</strong> O único alvo-modelo atual é o 4-HNE.</p>
+<div class="grid" id="catGrid"></div></section>
+<footer>
+<p><strong>HEMOPUR — Homeostasis First</strong> · Dossiê v3.0.0 — 31/12/2026 · Autor: Julio Cesar Campos Machado</p>
+<p>Repositório: <a href="https://github.com/juliocamposmachado/hemopur">github.com/juliocamposmachado/hemopur</a> · Original: <a href="https://hemopur-juliocamposmachado.bolt.host/">Bolt (v2.0.0)</a> · CC BY 4.0</p>
+<p>Nenhuma parte deste material autoriza uso clínico. Conceito ≠ prova.</p>
+</footer></main></div>
+<script>
+const mods=[["01","HOME","home","Princípio, pergunta e avisos.","p-hip","HIPÓTESE"],["02","MICROSCOPIC WORLD","micro","Sangue como tecido vivo.","p-est","ESTABELECIDO"],["03","SCIENTIFIC WORDMAP","wordmap","Mapa conceitual interativo.","p-sim","INTERATIVO"],["04","MOLECULAR EXPLORER","molecular","4-HNE: química e limites.","p-est","ESTABELECIDO"],["05","HEMO-TARGET 001","target","Pergunta falsificável.","p-hip","HIPÓTESE"],["06","HEMO-SORB-4HNE","sorb","Material hipotético (MIP).","p-hip","HIPÓTESE"],["07","EXTRACORPOREAL LAB","lab","Circuito e simulação rotulada.","p-sim","SIMULAÇÃO"],["08","PREVENT","prevent","Monitoramento. Não diagnostica.","p-hip","CONCEITO"],["09","HOMEOSTATIC CONTROL","hhc","HHC multidimensional.","p-hip","CONCEITO"],["10","HEMOPUR THERAPY","therapy","Captura seletiva: hipótese.","p-pen","VALIDAÇÃO PENDENTE"],["11","SCIENTIFIC VALIDATION","validacao","7 fases com portões.","p-pen","PROTOCOLO"],["12","RISK MANAGEMENT","riscos","Riscos e mitigações.","p-est","ANÁLISE"],["13","SCIENTIFIC ROADMAP","roadmap","Fase 0, labs, ANVISA.","p-pen","PLANO"],["14","SCIENTIFIC DOSSIER","dossie","Documentos v3.0.0.","p-est","DOCUMENTO"],["15","ABOUT HEMOPUR","about","Origem e correções.","p-est","DOCUMENTO"],["16","TARGET CATALOG","catalogo","Alvos candidatos.","p-hip","CANDIDATOS"]];
+document.getElementById('sideNav').innerHTML=mods.map(m=>`<a href="#${m[2]}"><span>${m[0]}</span>${m[1]}</a>`).join('');
+document.getElementById('modGrid').innerHTML=mods.map(m=>`<a class="card" href="#${m[2]}" style="text-decoration:none;color:inherit"><div class="n">${m[0]}</div><h3>${m[1]}</h3><p>${m[3]}</p><span class="pill ${m[4]}">${m[5]}</span></a>`).join('');
+const wm={"Homeostase":["Equilíbrio dinâmico. Preservar antes de intervir.","p-est","ESTABELECIDO"],"Hemoadsorção":["Adsorvente em circuito extracorpóreo. Tecnologia real há décadas.","p-est","ESTABELECIDO"],"Seletividade":["Reter o alvo sem reter o essencial. Critério de parada.","p-pen","A DEMONSTRAR"],"4-HNE":["Alvo-modelo. Removê-lo não significa tratar doenças.","p-est","MODELO"],"MIP":["Polímero molecularmente impresso. Controle: NIP.","p-hip","HIPÓTESE"],"Hemocompatibilidade":["Não destruir células nem ativar coagulação/complemento (ISO 10993-4).","p-pen","A DEMONSTRAR"],"Biomarcador ≠ desfecho":["Reduzir marcador não prova benefício clínico.","p-est","ESTABELECIDO"],"ANVISA":["Uso em pessoas exigiria registro (RDC 751/2022). Não há registro.","p-pen","FUTURO REGULADO"]};
+const wmBtns=document.getElementById('wmBtns'),wmOut=document.getElementById('wmOut');
+Object.keys(wm).forEach((k,i)=>{const b=document.createElement('button');b.className='wm';b.textContent=k;
+b.onclick=()=>{document.querySelectorAll('.wm').forEach(x=>x.classList.remove('on'));b.classList.add('on');
+wmOut.innerHTML=`<h3>${k}</h3><p>${wm[k][0]}</p><span class="pill ${wm[k][1]}">${wm[k][2]}</span>`;};
+wmBtns.appendChild(b);if(i===0)b.click();});
+document.getElementById('hhcGrid').innerHTML=["Hematológica","Imunológica","Metabólica","Celular","Vascular / hemostática","Funcional"].map(d=>`<div class="card"><h3>${d}</h3><p>Dimensão conceitual do HHC, sem número único de decisão.</p><span class="pill p-hip">CONCEITO</span></div>`).join('');
+const fases=[["0","Papel — revisão e desenho","Fração livre × ligada, LC-MS/MS, pré-registro.","Portão: o alvo faz sentido quantitativo?"],["1","Material em tampão","MIP × NIP, seletividade frente a análogos, balanço de massa.","Portão: impressão molecular funciona?"],["2","Plasma","Competição proteica; albumina e medicamento-modelo medidos.","Portão: sem perda relevante de proteínas?"],["3","Sangue total em bancada","Hemocompatibilidade completa vs. controles.","Portão: sangue sai tão íntegro quanto entrou?"],["4","Segurança do material","ISO 10993, endotoxina, esterilização.","Portão: seguro para pensar em animal?"],["5","Pré-clínico animal (CEUA)","Segurança primeiro, com aprovação ética.","Portão: segurança in vivo?"],["6","Clínico (ANVISA + CEP/CONEP)","Desfecho clínico, não biomarcador.","Portão: benefício real?"]];
+document.getElementById('ladder').innerHTML=fases.map(f=>`<div class="fase"><div class="fn">${f[0]}</div><div><h3 style="margin:.1em 0">Fase ${f[0]} — ${f[1]}</h3><p>${f[2]}</p><p class="gate">${f[3]}</p></div></div>`).join('');
+const docs=[["01 · Dossiê científico","docs/01-dossie-cientifico.md"],["02 · Revisão de literatura","docs/02-revisao-literatura.md"],["03 · Arquitetura","docs/03-arquitetura.md"],["04 · Protocolo de validação","docs/04-protocolo-validacao.md"],["05 · Riscos e segurança","docs/05-riscos-seguranca.md"],["06 · Regulação ANVISA","docs/06-regulacao-anvisa.md"],["07 · Roadmap","docs/07-roadmap.md"],["08 · Referências","docs/08-referencias.md"]];
+document.getElementById('docGrid').innerHTML=docs.map(d=>`<a class="card" href="https://github.com/juliocamposmachado/hemopur/blob/main/${d[1]}" style="text-decoration:none;color:inherit"><h3>${d[0]}</h3><p>Abrir no GitHub →</p></a>`).join('');
+const cat=[["4-HNE","Alvo-modelo atual.","p-hip","MODELO"],["Malondialdeído (MDA)","Análogo de seletividade.","p-hip","CANDIDATO"],["Acroleína","Análogo de seletividade.","p-hip","CANDIDATO"],["Espécies reativas de oxigênio","Vida curta demais para circuito.","p-pen","QUESTIONÁVEL"],["Glutationa oxidada","Remover pode ser errado.","p-pen","QUESTIONÁVEL"],["Citocinas inflamatórias","Adsorventes comerciais existem; benefício controverso.","p-est","EXISTENTE"],["Produtos de glicação avançada","Sem justificativa ainda.","p-hip","CANDIDATO"],["Homocisteína","Associação ≠ causalidade.","p-pen","QUESTIONÁVEL"],["Bilirrubina","Hemoperfusão já usada em contextos específicos.","p-est","EXISTENTE"],["Amônia · Ureia · Creatinina","Território da diálise convencional.","p-est","FORA DE ESCOPO"]];
+document.getElementById('catGrid').innerHTML=cat.map(c=>`<div class="card"><h3>${c[0]}</h3><p>${c[1]}</p><span class="pill ${c[2]}">${c[3]}</span></div>`).join('');
+const cv=document.getElementById('blood'),cx=cv.getContext('2d');let W,H,cells=[];
+function resize(){W=cv.width=cv.offsetWidth;H=cv.height=cv.offsetHeight;}resize();addEventListener('resize',resize);
+for(let i=0;i<70;i++)cells.push({x:Math.random(),y:Math.random(),r:14+Math.random()*34,s:.0004+Math.random()*.0012,p:Math.random()*6.28});
+(function draw(t){cx.clearRect(0,0,W,H);cells.forEach(c=>{c.x+=c.s;if(c.x>1.1)c.x=-.1;
+const x=c.x*W,y=(c.y+Math.sin(t/1600+c.p)*.02)*H,g=cx.createRadialGradient(x,y,c.r*.15,x,y,c.r);
+g.addColorStop(0,'rgba(120,10,25,.55)');g.addColorStop(.65,'rgba(200,30,50,.75)');g.addColorStop(1,'rgba(255,77,94,.15)');
+cx.fillStyle=g;cx.beginPath();cx.ellipse(x,y,c.r,c.r*.78,c.p,0,6.29);cx.fill();});requestAnimationFrame(draw);})(0);
+const rF=document.getElementById('rFlow'),rS=document.getElementById('rSel'),rT=document.getElementById('rTime');
+const sc=document.getElementById('simCanvas'),sx=sc.getContext('2d');
+function sim(){const flow=+rF.value,sel=+rS.value/100,T=+rT.value;
+document.getElementById('vFlow').textContent=flow;document.getElementById('vSel').textContent=rS.value;document.getElementById('vTime').textContent=T;
+const w=sc.width,h=sc.height;sx.clearRect(0,0,w,h);sx.strokeStyle='#22365c';
+for(let i=1;i<5;i++){sx.beginPath();sx.moveTo(40,h*i/5);sx.lineTo(w-20,h*i/5);sx.stroke();}
+const k=.02*(flow/100)*(.25+.75*sel),kBad=.02*(flow/100)*(1-sel)*.55;
+const plot=(fn,color)=>{sx.strokeStyle=color;sx.lineWidth=3;sx.beginPath();
+for(let px=0;px<=w-60;px++){const t=T*px/(w-60),y=h-30-fn(t)*(h-60);px?sx.lineTo(40+px,y):sx.moveTo(40+px,y);}sx.stroke();};
+plot(t=>Math.exp(-k*t),'#38e1ff');plot(t=>1-Math.exp(-kBad*t),'#ff4d5e');
+sx.fillStyle='#9db1cf';sx.font='13px system-ui';sx.fillText('tempo de circulação →',w-190,h-8);sx.fillText('100%',6,26);sx.fillText('0%',14,h-26);}
+[rF,rS,rT].forEach(r=>r.addEventListener('input',sim));sim();
+const links=[...document.querySelectorAll('#sideNav a')];
+addEventListener('scroll',()=>{let cur=links[0];
+links.forEach(a=>{const el=document.querySelector(a.getAttribute('href'));if(el&&el.getBoundingClientRect().top<160)cur=a;});
+links.forEach(a=>a.classList.toggle('on',a===cur));},{passive:true});
+</script></body></html>
